@@ -1,269 +1,296 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ocean Wave Company | Chinese New Year 2026</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ocean Wave Company | Chinese New Year 2026</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
 
-<style>
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-body{
-font-family:'Poppins',sans-serif;
-background:#060b1a;
-color:#f5f5f5;
-overflow-x:hidden;
-}
+        html {
+            scroll-behavior: smooth;
+        }
 
-/* CANVAS BACKGROUND */
-canvas{
-position:fixed;
-top:0;
-left:0;
-z-index:-1;
-}
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #060b1a;
+            color: #f5f5f5;
+            overflow-x: hidden;
+        }
 
-/* NAV */
-nav{
-position:fixed;
-top:0;
-width:100%;
-display:flex;
-justify-content:center;
-gap:30px;
-padding:18px;
-background:rgba(0,0,0,0.8);
-z-index:1000;
-}
+        /* BACKGROUND */
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
 
-nav a{
-color:#FFD700;
-text-decoration:none;
-font-weight:600;
-cursor:pointer;
-}
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 18px;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+        }
 
-/* SECTION */
-section{
-min-height:100vh;
-display:flex;
-flex-direction:column;
-justify-content:center;
-align-items:center;
-padding:120px 20px 80px;
-text-align:center;
-}
+        nav a {
+            color: #ffd700;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
 
-/* HERO */
-.hero{
-background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.7)),
-url("images/hero.jpg") center/cover no-repeat;
-}
+        /* SECTION */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 120px 20px 80px;
+            text-align: center;
+        }
 
-.logo{
-width:160px;
-margin-bottom:30px;
-}
+        /* HERO */
+        .hero {
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)),
+                url("images/hero.jpg") center/cover no-repeat;
+        }
 
-.hero-title{
-font-size:clamp(32px,5vw,56px);
-background:linear-gradient(90deg,#FFD700,#ffffff,#FFD700);
-background-size:200% auto;
-color:transparent;
--webkit-background-clip:text;
-background-clip:text;
-animation:shine 4s linear infinite;
-}
+        .logo {
+            width: 160px;
+            margin-bottom: 30px;
+        }
 
-@keyframes shine{
-to{background-position:200% center;}
-}
+        .hero-title {
+            font-size: clamp(32px, 5vw, 56px);
+            background: linear-gradient(90deg, #ffd700, #ffffff, #ffd700);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shine 4s linear infinite;
+        }
 
-.subtitle{
-color:#FFD700;
-margin:20px 0;
-font-size:clamp(16px,2.5vw,22px);
-}
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
 
-p{
-max-width:900px;
-line-height:1.8;
-margin-bottom:15px;
-}
+        .subtitle {
+            color: #ffd700;
+            margin: 20px 0;
+            font-size: clamp(16px, 2.5vw, 22px);
+        }
 
-.gallery{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:20px;
-margin-top:40px;
-}
+        p {
+            max-width: 900px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
 
-.gallery img{
-width:100%;
-border-radius:10px;
-}
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
 
-footer{
-padding:25px;
-background:#000;
-color:#FFD700;
-text-align:center;
-}
-</style>
+        .gallery img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        footer {
+            padding: 25px;
+            background: #000;
+            color: #ffd700;
+            text-align: center;
+        }
+    </style>
 </head>
 
 <body>
+    <canvas id="canvas"></canvas>
 
-<canvas id="canvas"></canvas>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#vision">Vision</a>
+        <a href="#boss">Leadership Blessings</a>
+        <a href="#gallery">Chinese New Year</a>
+        <a onclick="switchLang()">🌏 Language</a>
+    </nav>
 
-<nav>
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#vision">Vision</a>
-<a href="#boss">Leadership Blessings</a>
-<a href="#gallery">Chinese New Year</a>
-<a onclick="switchLang()">🌏 Language</a>
-</nav>
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <img src="images/logo.jpg" class="logo" />
 
-<!-- HERO -->
-<section id="home" class="hero">
-<img src="images/logo.jpg" class="logo">
+        <h1 class="hero-title" id="title">Happy Chinese New Year 2026</h1>
 
-<h1 class="hero-title" id="title">
-Happy Chinese New Year 2026
-</h1>
+        <div class="subtitle" id="subtitle">
+            Prosperity • Innovation • Strong Connectivity
+        </div>
 
-<div class="subtitle" id="subtitle">
-Prosperity • Innovation • Strong Connectivity
-</div>
+        <p id="intro">
+            Ocean Wave Company warmly welcomes the Lunar New Year with gratitude,
+            ambition and renewed strategic vision.
+        </p>
+    </section>
 
-<p id="intro">
-Ocean Wave Company warmly welcomes the Lunar New Year with gratitude, ambition and renewed strategic vision.
-</p>
-</section>
+    <!-- ABOUT -->
+    <section id="about">
+        <h2 class="hero-title">About Ocean Wave Company</h2>
+        <p>
+            Ocean Wave Company continues to expand its digital infrastructure and
+            deliver high-performance connectivity solutions with excellence and
+            integrity.
+        </p>
+    </section>
 
-<!-- ABOUT -->
-<section id="about">
-<h2 class="hero-title">About Ocean Wave Company</h2>
-<p>
-Ocean Wave Company continues to expand its digital infrastructure and deliver high-performance connectivity solutions with excellence and integrity.
-</p>
-</section>
+    <!-- VISION -->
+    <section id="vision">
+        <h2 class="hero-title">Our Vision & Growth</h2>
+        <p>Expanding nationwide fiber infrastructure</p>
+        <p>Enhancing enterprise connectivity</p>
+        <p>Strengthening service excellence</p>
+        <p>Building long-term strategic partnerships</p>
+    </section>
 
-<!-- VISION -->
-<section id="vision">
-<h2 class="hero-title">Our Vision & Growth</h2>
-<p>Expanding nationwide fiber infrastructure</p>
-<p>Enhancing enterprise connectivity</p>
-<p>Strengthening service excellence</p>
-<p>Building long-term strategic partnerships</p>
-</section>
+    <!-- BLESSINGS -->
+    <section id="boss">
+        <h2 class="hero-title">New Year Blessings to Leadership</h2>
 
-<!-- BLESSINGS -->
-<section id="boss">
-<h2 class="hero-title">New Year Blessings to Leadership</h2>
+        <p>
+            On the auspicious occasion of the Lunar New Year, we respectfully extend
+            our highest appreciation to the distinguished leadership of Ocean Wave
+            Company.
+        </p>
 
-<p>
-On the auspicious occasion of the Lunar New Year,
-we respectfully extend our highest appreciation to the distinguished leadership of Ocean Wave Company.
-</p>
+        <p>
+            May the Year 2026 bring visionary guidance, strategic breakthroughs,
+            continued prosperity, expanding influence, and enduring excellence.
+        </p>
 
-<p>
-May the Year 2026 bring visionary guidance, strategic breakthroughs,
-continued prosperity, expanding influence, and enduring excellence.
-</p>
+        <p style="color: #ffd700; font-size: 20px">
+            恭祝领导层新春吉祥，宏图大展，事业腾飞，
+            财源广进，基业长青，万事顺遂，前程似锦。
+        </p>
+    </section>
 
-<p style="color:#FFD700;font-size:20px;">
-恭祝领导层新春吉祥，宏图大展，事业腾飞，
-财源广进，基业长青，万事顺遂，前程似锦。
-</p>
-</section>
+    <!-- GALLERY -->
+    <section id="gallery">
+        <h2 class="hero-title">Chinese New Year</h2>
 
-<!-- GALLERY -->
-<section id="gallery">
-<h2 class="hero-title">Chinese New Year</h2>
+        <div class="gallery">
+            <img src="images/lantern.jpg" />
+            <img src="images/lucky.jpg" />
+            <img src="images/office.jpg" />
+        </div>
+    </section>
 
-<div class="gallery">
-<img src="images/lantern.jpg">
-<img src="images/lucky.jpg">
-<img src="images/office.jpg">
-</div>
-</section>
+    <footer>© Ocean Wave Company</footer>
 
-<footer>
-© Ocean Wave Company
-</footer>
+    <script>
+        /* LANGUAGE SWITCH */
+        let english = true;
 
-<script>
+        function switchLang() {
+            english = !english;
 
-/* LANGUAGE SWITCH */
-let english = true;
+            if (!english) {
+                document.getElementById("title").innerText = "2026 新年快乐";
+                document.getElementById("subtitle").innerText =
+                    "繁荣昌盛 • 创新发展 • 网络更强";
+                document.getElementById("intro").innerText =
+                    "Ocean Wave Company 怀着感恩与远见迎接新春佳节。";
+            } else {
+                document.getElementById("title").innerText =
+                    "Happy Chinese New Year 2026";
+                document.getElementById("subtitle").innerText =
+                    "Prosperity • Innovation • Strong Connectivity";
+                document.getElementById("intro").innerText =
+                    "Ocean Wave Company warmly welcomes the Lunar New Year with gratitude, ambition and renewed strategic vision.";
+            }
+        }
 
-function switchLang(){
-english = !english;
+        /* FIREWORKS */
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
 
-if(!english){
-document.getElementById("title").innerText="2026 新年快乐";
-document.getElementById("subtitle").innerText="繁荣昌盛 • 创新发展 • 网络更强";
-document.getElementById("intro").innerText="Ocean Wave Company 怀着感恩与远见迎接新春佳节。";
-}else{
-document.getElementById("title").innerText="Happy Chinese New Year 2026";
-document.getElementById("subtitle").innerText="Prosperity • Innovation • Strong Connectivity";
-document.getElementById("intro").innerText="Ocean Wave Company warmly welcomes the Lunar New Year with gratitude, ambition and renewed strategic vision.";
-}
-}
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = document.body.scrollHeight;
+        }
+        resize();
+        window.addEventListener("resize", resize);
 
-/* FIREWORKS */
-const canvas=document.getElementById("canvas");
-const ctx=canvas.getContext("2d");
+        let fireworks = [];
 
-function resize(){
-canvas.width=window.innerWidth;
-canvas.height=document.body.scrollHeight;
-}
-resize();
-window.addEventListener("resize",resize);
+        function createFirework() {
+            let x = Math.random() * canvas.width;
+            let y = Math.random() * canvas.height * 0.5;
 
-let fireworks=[];
+            let colors = ["#FFD700", "#FF4500", "#FF0000", "#FFA500"];
 
-function createFirework(){
-let x=Math.random()*canvas.width;
-let y=Math.random()*canvas.height*0.6;
+            // explosion
+            for (let i = 0; i < 90; i++) {
+                fireworks.push({
+                    x: x,
+                    y: y,
+                    dx: (Math.random() - 0.5) * 10,
+                    dy: (Math.random() - 0.5) * 10,
+                    life: 120,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                });
+            }
+        }
 
-for(let i=0;i<60;i++){
-fireworks.push({
-x:x,
-y:y,
-dx:(Math.random()-0.5)*6,
-dy:(Math.random()-0.5)*6,
-life:80
-});
-}
-}
+        // Timing
+        setInterval(createFirework, 500);
 
-setInterval(createFirework,2000);
+        function draw() {
+            ctx.fillStyle = "rgba(0,0,0,0.2)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-function draw(){
-ctx.clearRect(0,0,canvas.width,canvas.height);
+            // Backward loop
+            for (let i = fireworks.length - 1; i >= 0; i--) {
+                let f = fireworks[i];
 
-fireworks.forEach((f,i)=>{
-f.x+=f.dx;
-f.y+=f.dy;
-f.life--;
-ctx.fillStyle="#FFD700";
-ctx.fillRect(f.x,f.y,3,3);
-if(f.life<=0)fireworks.splice(i,1);
-});
+                f.x += f.dx;
+                f.y += f.dy;
+                f.dy += 0.05;
+                f.life--;
 
-requestAnimationFrame(draw);
-}
+                ctx.fillStyle = f.color;
+                ctx.fillRect(f.x, f.y, 3, 3);
 
-draw();
+                if (f.life <= 0) {
+                    fireworks.splice(i, 1);
+                }
+            }
 
-</script>
+            requestAnimationFrame(draw);
+        }
 
+        draw();
+    </script>
 </body>
+
 </html>
